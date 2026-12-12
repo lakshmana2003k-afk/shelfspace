@@ -58,6 +58,11 @@ router.get("/summary", requireAuth, async (req, res) => {
     const now = new Date();
     const ownerId = new ObjectId(req.user._id);
 
+    const allFilter = {
+      ownerId,
+      ...statusFilter(now),
+    };
+
     const returnedFilter = {
       ownerId,
       ...statusFilter("returned", now),
@@ -73,13 +78,14 @@ router.get("/summary", requireAuth, async (req, res) => {
       ...statusFilter("overdue", now),
     };
 
-    const [returned, active, overdue] = await Promise.all([
+    const [all, returned, active, overdue] = await Promise.all([
+      db.collection("loans").countDocuments(allFilter),
       db.collection("loans").countDocuments(returnedFilter),
       db.collection("loans").countDocuments(activeFilter),
       db.collection("loans").countDocuments(overdueFilter),
     ]);
 
-    const summary = { returned, active, overdue };
+    const summary = { all, returned, active, overdue };
     res.json(summary);
   } catch {
     res.status(500).json({ error: "Failed to fetch loan counts" });

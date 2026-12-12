@@ -135,7 +135,7 @@ function LoanForm({
               className="loan-form-delete"
               onClick={onDelete}
             >
-              Delete item
+              Delete loan
             </button>
           )}
         </div>
