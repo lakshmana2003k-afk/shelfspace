@@ -74,7 +74,7 @@
 }
 
 .status-cards {
-  flex: 1;
+  flex: 1 1 100%;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 0.75rem;
@@ -125,4 +125,14 @@
   font-family: var(--font-body);
   font-size: 0.9rem;
   color: var(--color-muted);
+}
+
+.loans-help-link {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--color-primary);
+}
+
+.loans-controls .loan-add-button {
+  margin-left: auto;
 }

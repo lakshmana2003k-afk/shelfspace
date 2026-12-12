@@ -1,0 +1,63 @@
+.help-page {
+  max-width: 760px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+.help-page h1 {
+  font-family: var(--font-display);
+  margin: 0 0 0.25rem;
+}
+
+.help-sub {
+  color: var(--color-muted);
+  margin: 0 0 1.5rem;
+}
+
+.help-section {
+  background: var(--color-surface);
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 2px 10px rgba(43, 36, 32, 0.08);
+}
+
+.help-section summary {
+  cursor: pointer;
+  padding: 1rem 1.25rem;
+}
+
+.help-section summary h2 {
+  display: inline;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.help-section summary:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.help-body {
+  padding: 0 1.25rem 1rem 2.5rem;
+  line-height: 1.6;
+}
+
+.help-body strong {
+  color: var(--color-primary);
+}
+
+.help-body dt {
+  font-weight: 700;
+}
+
+.help-body dd {
+  margin: 0 0 0.5rem;
+}
+
+.help-more,
+.help-credits {
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}

@@ -32,6 +32,7 @@ function Nav() {
             <>
               <Link to="/library">My Library</Link>
               <Link to="/loans">Lending</Link>
+              <Link to="/help">Help</Link>
               <button
                 type="button"
                 onClick={handleLogout}

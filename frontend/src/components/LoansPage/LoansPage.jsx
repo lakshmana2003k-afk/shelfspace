@@ -144,6 +144,9 @@ function LoansPage() {
         <Link to="/add-loan" className="loan-add-button">
           + Add Loan
         </Link>
+        <Link to="/help#statuses" className="loans-help-link">
+          What do these mean?
+        </Link>
       </div>
       <div className="loans-filters">
         <input
