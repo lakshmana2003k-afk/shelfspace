@@ -32,13 +32,13 @@ function EditLoan() {
           : data.error || "Failed to update loan"
       );
     }
-    navigate("/loans");
+    navigate("/loans", { state: { notice: "Loan updated." } });
   }
 
   async function handleDelete() {
     if (!window.confirm("Delete this loan?")) return;
     await fetch(`/api/loans/${id}`, { method: "DELETE" });
-    navigate("/loans");
+    navigate("/loans", { state: { notice: "Loan deleted." } });
   }
 
   if (loading) return <p>Loading...</p>;

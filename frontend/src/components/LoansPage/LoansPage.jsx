@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Link, useSearchParams } from "react-router-dom";
+import {
+  useNavigate,
+  Link,
+  useSearchParams,
+  useLocation,
+} from "react-router-dom";
 import { STATUS_OPTIONS } from "../../constants/loanOptions";
 import "./LoansPage.css";
 import LoanRow from "../LoanRow/LoanRow";
@@ -22,6 +27,8 @@ function LoansPage() {
   const [summary, setSummary] = useState(null);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
+  const location = useLocation();
+  const [notice, setNotice] = useState("");
 
   async function fetchLoans() {
     const params = new URLSearchParams();
@@ -53,6 +60,22 @@ function LoansPage() {
   useEffect(() => {
     document.title = "Lending · ShelfSpace";
   }, []);
+
+  useEffect(() => {
+    if (location.state?.notice) {
+      setNotice(location.state.notice);
+      navigate(location.pathname + location.search, {
+        replace: true,
+        state: null,
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!notice) return undefined;
+    const timer = setTimeout(() => setNotice(""), 15000);
+    return () => clearTimeout(timer);
+  }, [notice]);
 
   async function handleDelete(id) {
     if (!window.confirm("Delete this loan?")) return;
@@ -103,6 +126,18 @@ function LoansPage() {
           + Add Loan
         </Link>
       </div>
+      {notice && (
+        <div className="loans-notice" role="status">
+          <p>{notice}</p>
+          <button
+            type="button"
+            aria-label="Dismiss message"
+            onClick={() => setNotice("")}
+          >
+            ×
+          </button>
+        </div>
+      )}
       {error && (
         <div className="loans-error" role="status">
           <p>{error}</p>

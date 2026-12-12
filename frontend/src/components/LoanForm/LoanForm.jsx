@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import "./LoanForm.css";
+import { DEFAULT_LOAN_DAYS } from "../../constants/loanOptions";
 
 const emptyForm = {
   itemId: "",
@@ -11,8 +12,27 @@ const emptyForm = {
   dateReturned: "",
 };
 
+// Builds "YYYY-MM-DD" from the user's local date (not UTC).
+function toDateInput(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function newLoanDefaults() {
+  const today = new Date();
+  const due = new Date(today);
+  due.setDate(due.getDate() + DEFAULT_LOAN_DAYS);
+  return {
+    ...emptyForm,
+    dateOut: toDateInput(today),
+    dueDate: toDateInput(due),
+  };
+}
+
 function toFormValues(loan) {
-  if (!loan) return emptyForm;
+  if (!loan) return newLoanDefaults();
   return {
     itemId: loan.itemId,
     borrowerName: loan.borrowerName,
@@ -30,7 +50,7 @@ function LoanForm({
   onDelete = null,
 }) {
   const [mediaItems, setMediaItems] = useState([]);
-  const [form, setForm] = useState(toFormValues(initialValues));
+  const [form, setForm] = useState(() => toFormValues(initialValues));
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -41,6 +61,10 @@ function LoanForm({
       })
       .then((data) => setMediaItems(data))
       .catch((err) => setError(err.message));
+  }, []);
+
+  useEffect(() => {
+    document.title = `${initialValues ? "Edit loan" : "Add a loan"} · ShelfSpace`;
   }, []);
 
   function update(field, value) {
@@ -60,9 +84,12 @@ function LoanForm({
   return (
     <main>
       <form className="loan-form" onSubmit={handleSubmit}>
-        <h2>Add or Update Loan</h2>
-        {error && <p className="loan-form-error">{error}</p>}
-
+        <h1>{initialValues ? "Edit loan" : "Add a loan"}</h1>
+        {error && (
+          <p className="loan-form-error" role="alert">
+            {error}
+          </p>
+        )}
         <label className="loan-item-form">
           Item
           <select
@@ -90,7 +117,7 @@ function LoanForm({
         </label>
 
         <label className="loan-item-form">
-          Borrower Email
+          Borrower Email (optional)
           <input
             type="email"
             value={form.borrowerEmail}
@@ -118,14 +145,16 @@ function LoanForm({
           />
         </label>
 
-        <label className="loan-item-form">
-          Return Date
-          <input
-            type="date"
-            value={form.dateReturned}
-            onChange={(e) => update("dateReturned", e.target.value)}
-          />
-        </label>
+        {initialValues && (
+          <label className="loan-item-form">
+            Return Date
+            <input
+              type="date"
+              value={form.dateReturned}
+              onChange={(e) => update("dateReturned", e.target.value)}
+            />
+          </label>
+        )}
 
         <div className="loan-form-actions">
           <button type="submit">{submitLabel}</button>

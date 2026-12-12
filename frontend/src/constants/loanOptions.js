@@ -3,3 +3,5 @@ export const STATUS_OPTIONS = [
   { value: "overdue", label: "Overdue" },
   { value: "returned", label: "Returned" },
 ];
+
+export const DEFAULT_LOAN_DAYS = 14;
