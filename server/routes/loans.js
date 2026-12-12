@@ -60,7 +60,6 @@ router.get("/summary", requireAuth, async (req, res) => {
 
     const allFilter = {
       ownerId,
-      ...statusFilter(now),
     };
 
     const returnedFilter = {

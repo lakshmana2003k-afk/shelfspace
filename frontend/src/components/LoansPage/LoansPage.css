@@ -26,6 +26,7 @@
 
 .loans-controls {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 0.75rem;
@@ -58,4 +59,11 @@
   text-align: center;
   color: var(--color-muted);
   padding: 2rem 0;
+}
+
+.status-cards {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.75rem;
 }

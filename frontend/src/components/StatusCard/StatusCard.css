@@ -1,0 +1,54 @@
+.status-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--color-accent-soft);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.status-card-count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  color: var(--color-primary);
+}
+
+.status-card-label {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.status-card:hover {
+  border-color: var(--color-border);
+}
+
+/* Selected */
+.status-card[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+}
+.status-card[aria-pressed="true"] .status-card-label {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.status-card[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: 0.5rem;
+  right: 0.7rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Keyboard focus */
+.status-card:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}

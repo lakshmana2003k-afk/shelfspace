@@ -1,13 +1,19 @@
 import { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { STATUS_OPTIONS } from "../../constants/loanOptions";
 import "./LoansPage.css";
 import LoanRow from "../LoanRow/LoanRow";
+import StatusCard from "../StatusCard/StatusCard";
 
 function LoansPage() {
   const [loans, setLoans] = useState([]);
-  const [status, setStatus] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawStatus = searchParams.get("status") || "";
+  const status = STATUS_OPTIONS.some((s) => s.value === rawStatus)
+    ? rawStatus
+    : "";
   const navigate = useNavigate();
+  const [summary, setSummary] = useState(null);
 
   async function fetchLoans() {
     const params = new URLSearchParams();
@@ -21,15 +27,26 @@ function LoansPage() {
     setLoans(data);
   }
 
+  async function fetchSummary() {
+    const res = await fetch("/api/loans/summary");
+    if (!res.ok) return;
+    setSummary(await res.json());
+  }
+
   useEffect(() => {
     fetchLoans();
   }, [status]);
+
+  useEffect(() => {
+    fetchSummary();
+  }, []);
 
   async function handleDelete(id) {
     if (!window.confirm("Delete this loan?")) return;
     const res = await fetch(`/api/loans/${id}`, { method: "DELETE" });
     if (res.ok) {
       setLoans(loans.filter((l) => l._id !== id));
+      fetchSummary();
     } else {
       const data = await res.json();
       alert(data.error);
@@ -40,25 +57,32 @@ function LoansPage() {
     if (!window.confirm("Mark this loan as returned?")) return;
     const res = await fetch(`/api/loans/${id}`, { method: "PATCH" });
     if (res.ok) {
-      const updated = await res.json();
-      setLoans(loans.map((l) => (l._id === id ? updated : l)));
+      fetchLoans();
+      fetchSummary();
     } else {
       const data = await res.json();
       alert(data.error);
     }
   }
 
+  const cards = [{ value: "", label: "All" }, ...STATUS_OPTIONS];
+
   return (
     <main className="loans-page">
       <div className="loans-controls">
-        <select value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="">All Statuses</option>
-          {STATUS_OPTIONS.map((s) => (
-            <option key={s.value} value={s.value}>
-              {s.label}
-            </option>
+        <div className="status-cards">
+          {cards.map((c) => (
+            <StatusCard
+              key={c.value || "all"}
+              label={c.label}
+              count={summary ? summary[c.value || "all"] : "–"}
+              selected={status === c.value}
+              onSelect={() =>
+                setSearchParams(c.value ? { status: c.value } : {})
+              }
+            />
           ))}
-        </select>
+        </div>
         <Link to="/add-loan" className="loan-add-button">
           + Add Loan
         </Link>
