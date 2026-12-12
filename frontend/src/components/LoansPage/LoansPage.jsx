@@ -5,7 +5,7 @@ import {
   useSearchParams,
   useLocation,
 } from "react-router-dom";
-import { STATUS_OPTIONS } from "../../constants/loanOptions";
+import { STATUS_OPTIONS, SORT_OPTIONS } from "../../constants/loanOptions";
 import "./LoansPage.css";
 import LoanRow from "../LoanRow/LoanRow";
 import StatusCard from "../StatusCard/StatusCard";
@@ -23,6 +23,8 @@ function LoansPage() {
   const status = STATUS_OPTIONS.some((s) => s.value === rawStatus)
     ? rawStatus
     : "";
+  const rawSort = searchParams.get("sort") || "";
+  const sort = SORT_OPTIONS.some((s) => s.value === rawSort) ? rawSort : "lent";
   const navigate = useNavigate();
   const [summary, setSummary] = useState(null);
   const [loaded, setLoaded] = useState(false);
@@ -30,9 +32,23 @@ function LoansPage() {
   const location = useLocation();
   const [notice, setNotice] = useState("");
 
+  const [searchText, setSearchText] = useState("");
+  const [search, setSearch] = useState("");
+
+  function updateParam(key, value) {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (value) next.set(key, value);
+      else next.delete(key);
+      return next;
+    });
+  }
+
   async function fetchLoans() {
     const params = new URLSearchParams();
     if (status) params.set("status", status);
+    if (search) params.set("search", search);
+    if (sort !== "lent") params.set("sort", sort);
     const res = await fetch(`/api/loans?${params.toString()}`);
     if (res.status === 401) {
       navigate("/login");
@@ -51,7 +67,7 @@ function LoansPage() {
 
   useEffect(() => {
     fetchLoans();
-  }, [status]);
+  }, [status, search, sort]);
 
   useEffect(() => {
     fetchSummary();
@@ -76,6 +92,11 @@ function LoansPage() {
     const timer = setTimeout(() => setNotice(""), 15000);
     return () => clearTimeout(timer);
   }, [notice]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setSearch(searchText.trim()), 300);
+    return () => clearTimeout(timer);
+  }, [searchText]);
 
   async function handleDelete(id) {
     if (!window.confirm("Delete this loan?")) return;
@@ -116,15 +137,40 @@ function LoansPage() {
               label={c.label}
               count={summary ? summary[c.value || "all"] : "–"}
               selected={status === c.value}
-              onSelect={() =>
-                setSearchParams(c.value ? { status: c.value } : {})
-              }
+              onSelect={() => updateParam("status", c.value)}
             />
           ))}
         </div>
         <Link to="/add-loan" className="loan-add-button">
           + Add Loan
         </Link>
+      </div>
+      <div className="loans-filters">
+        <input
+          type="search"
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+          placeholder="Search by borrower or item"
+          aria-label="Search by borrower or item"
+        />
+        <label className="loans-sort">
+          Sort
+          <select
+            value={sort}
+            onChange={(e) =>
+              updateParam(
+                "sort",
+                e.target.value === "lent" ? "" : e.target.value
+              )
+            }
+          >
+            {SORT_OPTIONS.map((s) => (
+              <option key={s.value} value={s.value}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
       {notice && (
         <div className="loans-notice" role="status">
@@ -161,7 +207,9 @@ function LoansPage() {
         ))}
         {loaded && loans.length === 0 && (
           <p className="loans-empty">
-            {status ? (
+            {search ? (
+              `No loans match "${search}".`
+            ) : status ? (
               EMPTY_MESSAGES[status]
             ) : (
               <>
