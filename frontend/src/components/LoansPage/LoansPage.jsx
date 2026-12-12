@@ -5,6 +5,12 @@ import "./LoansPage.css";
 import LoanRow from "../LoanRow/LoanRow";
 import StatusCard from "../StatusCard/StatusCard";
 
+const EMPTY_MESSAGES = {
+  active: "No loans are out right now.",
+  overdue: "Nothing overdue. Everything's on schedule!",
+  returned: "No returned loans yet.",
+};
+
 function LoansPage() {
   const [loans, setLoans] = useState([]);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -14,6 +20,8 @@ function LoansPage() {
     : "";
   const navigate = useNavigate();
   const [summary, setSummary] = useState(null);
+  const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState("");
 
   async function fetchLoans() {
     const params = new URLSearchParams();
@@ -24,7 +32,8 @@ function LoansPage() {
       return;
     }
     const data = await res.json();
-    setLoans(data);
+    setLoans(Array.isArray(data) ? data : []);
+    setLoaded(true);
   }
 
   async function fetchSummary() {
@@ -41,6 +50,10 @@ function LoansPage() {
     fetchSummary();
   }, []);
 
+  useEffect(() => {
+    document.title = "Lending · ShelfSpace";
+  }, []);
+
   async function handleDelete(id) {
     if (!window.confirm("Delete this loan?")) return;
     const res = await fetch(`/api/loans/${id}`, { method: "DELETE" });
@@ -49,7 +62,7 @@ function LoansPage() {
       fetchSummary();
     } else {
       const data = await res.json();
-      alert(data.error);
+      setError(data.error);
     }
   }
 
@@ -61,14 +74,17 @@ function LoansPage() {
       fetchSummary();
     } else {
       const data = await res.json();
-      alert(data.error);
+      setError(data.error);
     }
   }
-
   const cards = [{ value: "", label: "All" }, ...STATUS_OPTIONS];
 
   return (
     <main className="loans-page">
+      <h1>Lending</h1>
+      <p className="loans-sub">
+        Keep track of what you've lent out, who has it, and when it's due back.
+      </p>
       <div className="loans-controls">
         <div className="status-cards">
           {cards.map((c) => (
@@ -87,7 +103,18 @@ function LoansPage() {
           + Add Loan
         </Link>
       </div>
-
+      {error && (
+        <div className="loans-error" role="status">
+          <p>{error}</p>
+          <button
+            type="button"
+            aria-label="Dismiss message"
+            onClick={() => setError("")}
+          >
+            ×
+          </button>
+        </div>
+      )}
       <div className="loans-list">
         {loans.map((loan) => (
           <LoanRow
@@ -97,9 +124,21 @@ function LoansPage() {
             onReturn={handleReturn}
           />
         ))}
-        {loans.length === 0 && <p className="loans-empty">No loans found.</p>}
+        {loaded && loans.length === 0 && (
+          <p className="loans-empty">
+            {status ? (
+              EMPTY_MESSAGES[status]
+            ) : (
+              <>
+                You haven&apos;t lent anything yet.{" "}
+                <Link to="/add-loan">Record your first loan</Link>
+              </>
+            )}
+          </p>
+        )}
       </div>
     </main>
   );
 }
+
 export default LoansPage;
