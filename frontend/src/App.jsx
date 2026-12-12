@@ -14,9 +14,7 @@ import Home from "./components/Home/Home";
 function App() {
   const location = useLocation();
   const hideNav =
-    location.pathname === "/login" ||
-    location.pathname === "/signup" ||
-    location.pathname === "/";
+    location.pathname === "/login" || location.pathname === "/signup";
 
   return (
     <>

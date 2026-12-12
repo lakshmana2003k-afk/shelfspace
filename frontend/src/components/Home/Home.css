@@ -26,9 +26,10 @@
 
 .home-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0.75rem;
+  gap: 2rem;
   background: var(--color-surface);
   border-radius: 12px;
   padding: 1rem 1.25rem;
@@ -62,10 +63,6 @@
   font-family: var(--font-display);
   margin-top: 0;
 }
-.home-page li {
-  line-height: 1.6;
-  margin-bottom: 0.4rem;
-}
 
 .home-button-secondary {
   background: transparent;
@@ -81,4 +78,26 @@
 
 .home-page strong {
   color: var(--color-primary);
+}
+
+.feature-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.home-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.home-cta p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
 }

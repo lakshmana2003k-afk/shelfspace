@@ -1,89 +1,94 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import FeatureTile from "../FeatureTile/FeatureTile";
+import booksIcon from "../../assets/icons/books.svg";
+import handshakeIcon from "../../assets/icons/handshake.svg";
+import calendarIcon from "../../assets/icons/calendar-clock.svg";
+import overdueIcon from "../../assets/icons/book-arrow-right.svg";
 import "./Home.css";
 
+const FEATURES = [
+  {
+    icon: booksIcon,
+    title: "Catalog",
+    text: "Keep every book, film and game you own in one place.",
+  },
+  {
+    icon: handshakeIcon,
+    title: "Lend",
+    text: "Record who borrowed what in a few clicks.",
+  },
+  {
+    icon: calendarIcon,
+    title: "Set a return date",
+    text: "Every loan gets a due date, so nothing is forgotten.",
+  },
+  {
+    icon: overdueIcon,
+    title: "Track overdue items",
+    text: "See what's late at a glance and follow up.",
+  },
+];
+
 function Home() {
+  // undefined = still checking, null = logged out, object = logged in
+  const [user, setUser] = useState(undefined);
+
+  useEffect(() => {
+    document.title = "ShelfSpace";
+    fetch("/api/me")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setUser(data))
+      .catch(() => setUser(null));
+  }, []);
+
   return (
     <main className="home-page">
       <header className="home-hero">
-        <h1>ShelfSpace</h1>
+        <h1>Welcome to ShelfSpace</h1>
         <p className="home-tagline">
           Keep track of your books, films and games, and who borrowed them.
         </p>
-        <div className="home-actions">
-          <Link to="/login" className="home-button home-button-secondary">
-            Log in
-          </Link>
-          <Link to="/signup" className="home-button">
-            Sign Up
-          </Link>
-        </div>
       </header>
-      <section>
-        <h2>How it works</h2>
-        <ol>
-          <li>
-            <strong>Sign up</strong> with your first and last name, an email and
-            a password. You will see a confirmation message, then log in to open
-            your library.
-          </li>
-          <li>
-            <strong>My Library</strong> is your home base, with three cards:
-            <ul>
-              <li>
-                <strong>Browse library</strong>: search by title and filter by
-                type, then use <strong>Update</strong> or{" "}
-                <strong>Delete</strong> on any item. If you delete something by
-                mistake, click <strong>Undo</strong>.
-              </li>
-              <li>
-                <strong>Add an item</strong>: pick a book, movie, video game or
-                tabletop game, then fill in its details.
-              </li>
-              <li>
-                <strong>View by status</strong>: see your items grouped as
-                Wishlist, In Progress and Finished.
-              </li>
-            </ul>
-          </li>
-          <li>
-            <strong>My Loans</strong> lists everything you&apos;ve lent.
-            <ul>
-              <li>
-                <strong>+ Add loan</strong>: choose the item, then enter who
-                borrowed it and when it&apos;s due.
-              </li>
-              <li>
-                Use the filter to show only <strong>Overdue</strong> loans when
-                you want to follow up.
-              </li>
-              <li>
-                <strong>Mark Returned</strong> when an item comes back.{" "}
-                <strong>Edit Details</strong> fixes mistakes, and{" "}
-                <strong>Delete</strong> removes a loan entirely.
-              </li>
-            </ul>
-          </li>
-          <li>
-            <strong>Log out</strong> from the navigation bar when you&apos;re
-            done.
-          </li>
-        </ol>
+
+      <section aria-labelledby="features-heading">
+        <h2 id="features-heading">What you can do</h2>
+        <ul className="feature-tiles">
+          {FEATURES.map((f) => (
+            <FeatureTile
+              key={f.title}
+              icon={f.icon}
+              title={f.title}
+              text={f.text}
+            />
+          ))}
+        </ul>
       </section>
-      <section>
-        <h2>Track Media You've Lent to Other People</h2>
-        <ol>
-          <li>
-            Create a loan by choosing an item from your library and entering the
-            borrower's name, email, date out and due date.
-          </li>
-          <li>Edit a loan, mark it returned in one click, or delete it.</li>
-          <li>
-            Filter loans by <strong>Active</strong>, <strong>Overdue</strong> or{" "}
-            <strong>Returned</strong>. Overdue status is calculated from the due
-            date, so loans become overdue on their own with no manual updates.
-          </li>
-        </ol>
-      </section>
+
+      {user !== undefined && (
+        <div className="home-actions">
+          {user ? (
+            <Link to="/library" className="home-button">
+              Go to My Library
+            </Link>
+          ) : (
+            <>
+              <div className="home-cta">
+                <p>New to ShelfSpace?</p>
+                <Link to="/signup" className="home-button">
+                  Sign up
+                </Link>
+              </div>
+              <div className="home-cta">
+                <p>Already have an account?</p>
+                <Link to="/login" className="home-button home-button-secondary">
+                  Log in
+                </Link>
+              </div>
+            </>
+          )}
+        </div>
+      )}
     </main>
   );
 }
