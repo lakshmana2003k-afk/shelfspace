@@ -60,6 +60,11 @@
   color: var(--color-danger);
   font-size: 0.85rem;
 }
+.login-success {
+  font-family: var(--font-body);
+  color: var(--color-primary);
+  font-size: 0.85rem;
+}
 .login-switch {
   font-family: var(--font-body);
   font-size: 0.85rem;
@@ -73,7 +78,9 @@
 
 .login-form .password-toggle {
   position: absolute;
-  right: 0.4rem;
+  right: 0.2rem;
+  min-width: 2rem;
+  min-height: 2rem;
   top: 50%;
   transform: translateY(-50%);
   background: transparent !important;
@@ -82,6 +89,7 @@
   font-size: 1.1rem;
   padding: 0;
   box-shadow: none;
+  line-height: 1;
 }
 
 .password-field {
@@ -91,5 +99,5 @@
 }
 .password-field input {
   flex: 1;
-  padding-right: 2.2rem;
+  padding-right: 2.6rem;
 }
