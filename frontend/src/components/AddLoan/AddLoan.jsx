@@ -18,7 +18,9 @@ function AddLoan() {
           : data.error || "Failed to add loan"
       );
     }
-    navigate("/loans");
+    navigate("/loans", {
+      state: { notice: `Loan to ${formData.borrowerName} added.` },
+    });
   }
 
   return <LoanForm onSubmit={handleSubmit} submitLabel="Add loan" />;

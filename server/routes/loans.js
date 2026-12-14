@@ -4,14 +4,23 @@ import { connectDB } from "../db.js";
 import requireAuth from "../middleware/requireAuth.js";
 import { getLoanStatus, statusFilter } from "../utils/loanStatus.js";
 import { validateLoan } from "../validators/loanValidators.js";
+import { escapeRegex } from "../utils/escapeRegex.js";
 
 const router = express.Router();
 
+const SORTS = {
+  lent: { dateOut: -1 },
+  due: { dueDate: 1 },
+};
+
+// GET /api/loans?status
 router.get("/", requireAuth, async (req, res) => {
   try {
     const db = await connectDB();
     const now = new Date();
-    const { status } = req.query;
+    const { status, search, sort } = req.query;
+    const sortSpec = SORTS[sort] || SORTS.lent;
+    const term = typeof search === "string" ? search.trim() : "";
 
     const statusConditions = statusFilter(status, now);
 
@@ -24,21 +33,30 @@ router.get("/", requireAuth, async (req, res) => {
       ...statusConditions,
     };
 
-    const items = await db
-      .collection("loans")
-      .aggregate([
-        { $match: filter },
-        { $sort: { dateOut: -1 } },
-        {
-          $lookup: {
-            from: "media",
-            localField: "itemId",
-            foreignField: "_id",
-            as: "item",
-          },
+    const pipeline = [
+      { $match: filter },
+      { $sort: sortSpec },
+      {
+        $lookup: {
+          from: "media",
+          localField: "itemId",
+          foreignField: "_id",
+          as: "item",
         },
-      ])
-      .toArray();
+      },
+    ];
+
+    if (term) {
+      const pattern = { $regex: escapeRegex(term), $options: "i" };
+      pipeline.push({
+        $match: {
+          $or: [{ borrowerName: pattern }, { "item.title": pattern }],
+        },
+      });
+    }
+
+    const items = await db.collection("loans").aggregate(pipeline).toArray();
+
     const loans = items.map((loan) => ({
       ...loan,
       status: getLoanStatus(loan, now),
@@ -47,6 +65,46 @@ router.get("/", requireAuth, async (req, res) => {
     res.json(loans);
   } catch {
     res.status(500).json({ error: "Failed to fetch loan items" });
+  }
+});
+
+//GET /api/loans/summary
+router.get("/summary", requireAuth, async (req, res) => {
+  try {
+    const db = await connectDB();
+    const now = new Date();
+    const ownerId = new ObjectId(req.user._id);
+
+    const allFilter = {
+      ownerId,
+    };
+
+    const returnedFilter = {
+      ownerId,
+      ...statusFilter("returned", now),
+    };
+
+    const activeFilter = {
+      ownerId,
+      ...statusFilter("active", now),
+    };
+
+    const overdueFilter = {
+      ownerId,
+      ...statusFilter("overdue", now),
+    };
+
+    const [all, returned, active, overdue] = await Promise.all([
+      db.collection("loans").countDocuments(allFilter),
+      db.collection("loans").countDocuments(returnedFilter),
+      db.collection("loans").countDocuments(activeFilter),
+      db.collection("loans").countDocuments(overdueFilter),
+    ]);
+
+    const summary = { all, returned, active, overdue };
+    res.json(summary);
+  } catch {
+    res.status(500).json({ error: "Failed to fetch loan counts" });
   }
 });
 

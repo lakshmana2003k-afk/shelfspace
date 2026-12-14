@@ -10,19 +10,19 @@ import LoansPage from "./components/LoansPage/LoansPage";
 import AddLoan from "./components/AddLoan/AddLoan";
 import EditLoan from "./components/EditLoan/EditLoan";
 import Home from "./components/Home/Home";
+import Help from "./components/Help/Help";
 
 function App() {
   const location = useLocation();
   const hideNav =
-    location.pathname === "/login" ||
-    location.pathname === "/signup" ||
-    location.pathname === "/";
+    location.pathname === "/login" || location.pathname === "/signup";
 
   return (
     <>
       {!hideNav && <Nav />}
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/help" element={<Help />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/library" element={<LibraryHome />} />

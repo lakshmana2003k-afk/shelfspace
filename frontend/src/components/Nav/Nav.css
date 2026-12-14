@@ -49,3 +49,10 @@
 .app-nav-logout:hover {
   background: rgba(250, 246, 238, 0.12);
 }
+
+.app-nav a:focus-visible,
+.app-nav-logout:focus-visible {
+  outline: 2px solid #faf6ee;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
