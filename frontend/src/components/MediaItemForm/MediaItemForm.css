@@ -151,7 +151,6 @@
 }
 .media-item-form input:focus,
 .media-item-form select:focus {
-  outline: none;
   border-color: var(--color-accent);
 }
 .media-form-error {

@@ -37,7 +37,6 @@
 }
 .loan-form input:focus,
 .loan-form select:focus {
-  outline: none;
   border-color: var(--color-accent);
 }
 .loan-form-error {

@@ -35,7 +35,6 @@
   background: var(--color-bg);
 }
 .login-form input:focus {
-  outline: none;
   border-color: var(--color-accent);
 }
 

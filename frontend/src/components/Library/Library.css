@@ -45,7 +45,6 @@
   margin-bottom: 1rem;
 }
 .browse-search:focus {
-  outline: none;
   border-color: var(--color-accent);
 }
 .browse-filter-row {
