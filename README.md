@@ -70,6 +70,7 @@ The frontend is client-side rendered and talks to the backend only through `fetc
 
 ## Screenshots
 
+![Home Page](misc/landingpage.png)
 ![My Library Page](misc/my_library_page.png)
 ![Add Item Page](misc/add_item_page.png)
 ![Update Item Page](misc/update_item_page.png)
@@ -77,6 +78,7 @@ The frontend is client-side rendered and talks to the backend only through `fetc
 ![My Loans Page](misc/my_loans_page.png)
 ![add or update loans page](misc/add_or_update_loan_page.png)
 ![Delete Loans Page](misc/delete_loan_page.png)
+![Help Page](misc/help_page.png)
 
 ## Build and run locally
 
