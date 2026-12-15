@@ -1,6 +1,6 @@
 # ShelfSpace
 
-A personal library and lending tracker for people who share books, films and games with friends. Catalog your collection by status and genre, log every loan, and see at a glance what's overdue and who has it.
+A personal library and lending tracker for people who share books, films and games with friends. Catalog your collection by status and type, log every loan, and see at a glance what's overdue and who has it.
 
 **Deployed URL:** [[ShelfSpace](https://shelfspace-2m9y.onrender.com/)]
 **Demo video:** [[video](https://youtu.be/bisOfnPMA0Y)]
@@ -38,7 +38,7 @@ Every user has a private account and sees only their own library and loans.
 
 - Catalog books, movies, video games, and tabletop games, each with its own relevant fields (author and ISBN for books, director and runtime for movies, platform and ESRB rating for video games, player count and designer for tabletop games).
 - Add, edit, and delete items from your collection at any time.
-- Search by title and filter by status (Wishlist, In Progress, Finished) or genre to quickly find what you’re looking for.
+- Search by title and filter by type (Book, Movie, Video Game, Tabletop Game) to quickly find what you’re looking for. View by status groups your items under Wishlist, In Progress and Finished.
 
 ### Lending Log
 
@@ -246,12 +246,7 @@ node dataGeneration/loadMongo.js
 
 > **Warning:** this **deletes everything** in the `users`, `media` and `loans` collections before reseeding.
 
-You can then log in with the demo account, which owns a large share of the seeded library:
-
-- **Email:** `demo@shelfspace.test`
-- **Password:** `password123`
-
-All seeded accounts use this development-only password.
+You can then sign up for your own account from the home page. The seed data also includes a demo account that owns a large share of the seeded library. Its login is set in `dataGeneration/generateUser.js`, and it is for development only.
 
 ### Other scripts
 
@@ -280,7 +275,7 @@ shelfspace/
 ├── misc/
 │   ├── Design Document.pdf
 │   ├── Design Document Project 4.pdf
-│   ├── Shelfspace Usabilty Report.pdf
+│   ├── Shelfspace Usability Report.pdf
 │   ├── dataDictionary.md    # Collections, fields and relationships
 │   └── *.png                # Screenshots used in this README
 └── frontend/
