@@ -51,10 +51,8 @@ Every user has a private account and sees only their own library and loans.
 
 ## Usability study
 
-Each author tested the app with participants and wrote a usability report.
-
-- **Thejaswini Srinivasan Manjula:** _report link to be added._
-- **Tor Ekstrom:** _report link to be added._
+Each author tested the app with participants and wrote a usability report. A combined and anonymized usability report is available here.
+![Usability Report](misc/Shelfspace%20Usabilty%20Report.pdf)
 
 ## What changed from Project 3
 
