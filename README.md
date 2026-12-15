@@ -3,7 +3,7 @@
 A personal library and lending tracker for people who share books, films and games with friends. Catalog your collection by status and genre, log every loan, and see at a glance what's overdue and who has it.
 
 **Deployed URL:** [[ShelfSpace](https://shelfspace-2m9y.onrender.com/)]
-**Demo video:** [[video](https://youtu.be/hbj3_weYcmo)]
+**Demo video:** [[video](https://youtu.be/bisOfnPMA0Y)]
 
 ## Authors
 
