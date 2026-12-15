@@ -26,7 +26,7 @@ It's easy to lose track of what you own, what you've read, and who still has the
 
 Every user has a private account and sees only their own library and loans.
 
-**Presentation slides** - https://docs.google.com/presentation/d/1ChT4pqPvHQKm16oZMgLeLMyWkx9M6ryK8z885yayLrg/edit?usp=sharing
+**Presentation slides** - https://docs.google.com/presentation/d/1DUDTVkraOM9RASDtZ-4q8smU2Mqq4_mqNepx4EeJYeM/edit?usp=sharing
 
 **Design Document** - https://github.com/thejuu5/shelfspace/blob/shelfspace_finalproject/misc/Design%20Document%20Project%204.pdf
 
