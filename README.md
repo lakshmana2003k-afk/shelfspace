@@ -96,17 +96,58 @@ ShelfSpace started as Project 3. For the final project we kept the same app and 
 
 ### Tor Ekstrom: Lending Log
 
-_Tor, describe your changes to the Lending Log and the rest of the app here._
+**Lending page**
+
+- My Loans is now called **Lending**. It has a heading and a short description at the top.
+- The status dropdown is replaced by four status cards: **All**, **Active**, **Overdue** and **Returned**. Each card shows how many loans have that status, and clicking a card filters the list. The counts come from a new `GET /api/loans/summary` route.
+- A search box finds loans by borrower name or item title. A sort menu shows the newest loans first or the loans due soonest first.
+- The selected status and sort are saved in the URL (for example `/loans?status=overdue`), so a filtered view can be bookmarked and survives a page refresh.
+- An empty list now says why it is empty (for example "Nothing overdue. Everything's on schedule!") and offers a link to record a first loan.
+- After a loan is added, updated or deleted, a message confirms it. Errors appear in a message on the page instead of a browser alert. Both messages can be dismissed.
+- A "What do these mean?" link next to the status cards opens the Help page section that explains each status.
+
+**Add and edit loans**
+
+- The form title says **Add a loan** or **Edit loan** instead of "Add or Update Loan".
+- A new loan starts with today's date as the date out and a due date 14 days later.
+- The return date field appears only when editing a loan, since a new loan has not been returned yet. The borrower email is marked as optional.
+- The delete button on the edit page now reads "Delete loan" instead of "Delete item".
+
+**Home page, navigation and Help**
+
+- The home page has a welcome message and four feature tiles with icons (Catalog, Lend, Set a return date, Track overdue items). It shows **Sign up** and **Log in** buttons to visitors, and **Go to My Library** to users who are logged in.
+- The navigation bar now appears on the home page too. It shows My Library, Lending, Help and Log out to users who are logged in, and Log in and Sign up to everyone else.
+- A new **Help** page explains how to get started, add and find items, lend an item, check what is overdue, mark a loan returned, and what each loan status means.
+
+**Accessibility and code quality**
+
+- Every focusable element shows the same clear outline when reached with the keyboard. Each page sets its own browser tab title.
+- Search text is escaped on the server before it is used in a database query, so characters such as parentheses are matched literally.
+- Unused test dependencies (Jest) were removed from the backend.
+
+**Fixes from the usability study**
+
+- All three participants found the old home page hard to read: too much text, and the purpose was buried under "How it works." The home page now leads with a short tagline and four picture tiles, and the step-by-step instructions moved to the new Help page.
+- One participant read "My Loans" as items they had borrowed, and another said "loan" sounded like money. The page and the nav link are now called **Lending**, with a line explaining that it tracks what you've lent out.
+- Two participants confused the due date with the return date when creating a loan. The return date field now appears only when editing a loan, and new loans start with sensible dates filled in.
+- Participants worried about finding things in long lists. The Lending page now has search by borrower or item, a sort menu, and status cards with counts in place of the dropdown.
+- Participants wanted to know when an action worked. Adding, updating and deleting a loan now shows a confirmation message, and errors appear on the page.
+- Participants asked to be told what to do next. An empty loan list now explains why it is empty and links to recording a first loan, and the Help page answers common questions.
 
 ## How to use ShelfSpace
 
-1. **Sign up** with an email and password, or log in. A demo account comes with the seed data (see [Seeding the database](#4-seed-the-database)).
-2. **My Library** lists your collection. Use **+ Add item** to catalog something new, the search box and status filter to find items, and **Update** / **Delete** on each row to change them.
-3. **My Loans** lists everything you've lent.
-   - **+ Add loan**: choose the item, then enter who borrowed it and when it's due.
-   - Use the filter to show only **Overdue** loans when you want to follow up.
+1. **Sign up** from the home page with your name, email and password, then log in. A demo account comes with the seed data (see [Seeding the database](#4-seed-the-database)).
+2. **My Library** shows how many items you have in each status and three choices:
+   - **Add an item**: pick the type (book, movie, video game or tabletop game), then fill in the details.
+   - **Browse library**: search by title, filter by type, and update or delete items.
+   - **View by status**: see your items grouped under Wishlist, In Progress and Finished.
+3. **Lending** lists everything you've lent.
+   - **+ Add Loan**: choose the item, then enter who borrowed it. The date out and a due date two weeks later are filled in for you.
+   - Click a status card (**All**, **Active**, **Overdue** or **Returned**) to filter the list. Each card shows how many loans it holds.
+   - Search by borrower or item title, and sort by newest loan or soonest due date.
    - **Mark Returned** when an item comes back. **Edit Details** fixes mistakes, and **Delete** removes a loan entirely.
-4. **Log out** from the navigation bar when you're done.
+4. **Help** in the navigation bar explains each task and what the loan statuses mean.
+5. **Log out** from the navigation bar when you're done.
 
 ## Tech stack
 
@@ -255,23 +296,24 @@ shelfspace/
 
 All routes except signup and login require a logged-in session, and every query is limited to the current user's data.
 
-| Method | Route            | Description                                                                          |
-| ------ | ---------------- | ------------------------------------------------------------------------------------ |
-| POST   | `/api/signup`    | Create an account and log in                                                         |
-| POST   | `/api/login`     | Log in                                                                               |
-| POST   | `/api/logout`    | Log out                                                                              |
-| GET    | `/api/me`        | The current user, or 401                                                             |
-| GET    | `/api/media`     | List your items. Optional `?status=`, `?genre=`, `?mediaType=`, `?search=`           |
-| GET    | `/api/media/:id` | One item                                                                             |
-| POST   | `/api/media`     | Create an item                                                                       |
-| PUT    | `/api/media/:id` | Update an item                                                                       |
-| DELETE | `/api/media/:id` | Delete an item                                                                       |
-| GET    | `/api/loans`     | List your loans with each item's title. Optional `?status=active\|overdue\|returned` |
-| GET    | `/api/loans/:id` | One loan                                                                             |
-| POST   | `/api/loans`     | Create a loan (the item must be yours and not already lent out)                      |
-| PUT    | `/api/loans/:id` | Edit a loan's borrower and dates                                                     |
-| PATCH  | `/api/loans/:id` | Mark a loan returned                                                                 |
-| DELETE | `/api/loans/:id` | Delete a loan                                                                        |
+| Method | Route                | Description                                                                                                                                       |
+| ------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POST   | `/api/signup`        | Create an account (does not log in)                                                                                                               |
+| POST   | `/api/login`         | Log in                                                                                                                                            |
+| POST   | `/api/logout`        | Log out                                                                                                                                           |
+| GET    | `/api/me`            | The current user, or 401                                                                                                                          |
+| GET    | `/api/media`         | List your items. Optional `?status=`, `?genre=`, `?mediaType=`, `?search=`                                                                        |
+| GET    | `/api/media/:id`     | One item                                                                                                                                          |
+| POST   | `/api/media`         | Create an item                                                                                                                                    |
+| PUT    | `/api/media/:id`     | Update an item                                                                                                                                    |
+| DELETE | `/api/media/:id`     | Delete an item                                                                                                                                    |
+| GET    | `/api/loans`         | List your loans with each item's title. Optional `?status=active\|overdue\|returned`, `?search=` (borrower name or item title), `?sort=lent\|due` |
+| GET    | `/api/loans/summary` | How many of your loans are in each status: `{ all, active, overdue, returned }`                                                                   |
+| GET    | `/api/loans/:id`     | One loan                                                                                                                                          |
+| POST   | `/api/loans`         | Create a loan (the item must be yours and not already lent out)                                                                                   |
+| PUT    | `/api/loans/:id`     | Edit a loan's borrower and dates                                                                                                                  |
+| PATCH  | `/api/loans/:id`     | Mark a loan returned                                                                                                                              |
+| DELETE | `/api/loans/:id`     | Delete a loan                                                                                                                                     |
 
 See [misc/dataDictionary.md](misc/dataDictionary.md) for every field in each collection and how they relate.
 
