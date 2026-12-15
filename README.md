@@ -49,7 +49,7 @@ Every user has a private account and sees only their own library and loans.
 
 ## Usability study
 
-Each author tested the app with participants and wrote a usability report. A combined and anonymized usability report is available here - https://github.com/thejuu5/shelfspace/blob/shelfspace_finalproject/misc/Shelfspace%Usability%Report.pdf
+Each author tested the app with participants and wrote a usability report. A combined and anonymized usability report is available here - https://github.com/thejuu5/shelfspace/blob/shelfspace_finalproject/misc/Shelfspace%20Usabilty%20Report.pdf
 
 ## What changed from Project 3
 
