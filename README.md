@@ -30,6 +30,8 @@ Every user has a private account and sees only their own library and loans.
 
 **Design Document** - https://github.com/thejuu5/shelfspace/blob/main/misc/Design%20Document.pdf
 
+**Design Document (Project 4)** - https://github.com/thejuu5/shelfspace/blob/shelfspace_finalproject/misc/Design%20Document%20Project%204.pdf
+
 **Usability reports** - see [Usability study](#usability-study)
 
 ## Features
@@ -241,6 +243,7 @@ shelfspace/
 ├── dataGeneration/          # Faker seed scripts and loader
 ├── misc/
 │   ├── Design Document.pdf
+│   ├── Design Document Project 4.pdf
 │   ├── Usability_Report_Thejaswini.pdf
 │   ├── dataDictionary.md    # Collections, fields and relationships
 │   └── *.png                # Screenshots used in this README
