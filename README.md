@@ -28,9 +28,7 @@ Every user has a private account and sees only their own library and loans.
 
 **Presentation slides** - https://docs.google.com/presentation/d/1ChT4pqPvHQKm16oZMgLeLMyWkx9M6ryK8z885yayLrg/edit?usp=sharing
 
-**Design Document** - https://github.com/thejuu5/shelfspace/blob/main/misc/Design%20Document.pdf
-
-**Design Document (Project 4)** - https://github.com/thejuu5/shelfspace/blob/shelfspace_finalproject/misc/Design%20Document%20Project%204.pdf
+**Design Document** - https://github.com/thejuu5/shelfspace/blob/shelfspace_finalproject/misc/Design%20Document%20Project%204.pdf
 
 **Usability reports** - see [Usability study](#usability-study)
 
