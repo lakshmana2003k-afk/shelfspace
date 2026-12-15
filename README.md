@@ -30,6 +30,8 @@ Every user has a private account and sees only their own library and loans.
 
 **Design Document** - https://github.com/thejuu5/shelfspace/blob/main/misc/Design%20Document.pdf
 
+**Usability reports** - see [Usability study](#usability-study)
+
 ## Features
 
 ### Personal Library
@@ -44,6 +46,60 @@ Every user has a private account and sees only their own library and loans.
 - Edit a loan, mark it returned in one click, or delete it.
 - Filter loans by **Active**, **Overdue** or **Returned**. Overdue status is calculated from the due date, so loans become overdue on their own with no manual updates.
 - Prevents lending an item that is already out.
+
+## Usability study
+
+Each author tested the app with participants and wrote a usability report.
+
+- **Thejaswini Srinivasan Manjula:** _report link to be added._
+- **Tor Ekstrom:** _report link to be added._
+
+## What changed from Project 3
+
+ShelfSpace started as Project 3. For the final project we kept the same app and improved it. Each author describes the changes to their own part.
+
+### Thejaswini Srinivasan Manjula: accounts and Personal Library
+
+**Accounts**
+
+- Sign up now asks for a first name and last name, with inline checks on the page and the same rules on the server. Emails are saved in lowercase, so logging in does not depend on capital letters.
+- Signing up no longer logs the user in automatically. A pop-up confirms the account was created and waits until the user continues to the login page. Logging in takes the user to My Library.
+- The seed data now creates a first and last name for every user (see `misc/dataDictionary.md`).
+
+**My Library**
+
+- My Library is now a home page. It shows a welcome message, the number of items in each status, and three action cards: **Browse library**, **Add an item** and **View by status**. Before, it opened straight to a search bar and an Add button, which confused users.
+- **Browse library** searches by title and filters by type, and shows items as full-width cards. **View by status** groups items under Wishlist, In Progress and Finished, with a status filter.
+- Deleting an item still asks for confirmation, and then shows a message with an **Undo** link that brings the item back.
+- Video games show "Currently playing" and tabletop games show "Currently playing" and "Played" in place of "In Progress" and "Finished". Only the wording changed. The stored values are the same.
+- If the session has expired, the library pages send the user to the login page instead of showing a blank page.
+
+**Add and update items**
+
+- Add Item is now two steps: pick the type, then fill in the details. Update uses the same form.
+- Every field is checked, with a clear message under it (for example, no numbers in an author's name, exactly 12 digits for a UPC, and 10 to 2000 pages). Hints appear only on fields that have a range or a fixed format.
+- After an item is added, a success message appears and the form clears for the next item. Both pages have a **Discard changes** button and a **Back to your library** link.
+- The minimum page count is now 10 pages instead of 120.
+
+**Accessibility and code quality**
+
+- Lighthouse accessibility score of 100. Text and placeholder colors were darkened to reach a 4.5:1 contrast ratio, the show and hide password buttons are larger, Update and Delete have descriptive labels, and every page has a `<main>` landmark.
+- The item form is built from reusable components (`FormTextInput`, `FormSelectInput` and `FormSection`), each in its own folder with PropTypes and its own CSS file.
+- The frontend ESLint config ignores the build folder, so `npm run lint` finishes quickly, and all code is formatted with Prettier.
+
+**Fixes from the usability study**
+
+- My Library is now a home page with three action cards (Browse library, Add an item, View by status), so adding an item is offered first. An empty library also tells the user to choose Add an item.
+- Fields with limits show helper text under them (release year, page count, runtime, UPC, min and max players), and every field shows an inline message when its value is not valid.
+- Sign up requires a password of at least 8 characters and a valid email, with messages under each field.
+- The status starts as Wishlist, and any required field left empty shows a clear message under it.
+- Video games and tabletop games show "Currently playing", and tabletop games show "Played". The stored values are unchanged, so the Lending Log is not affected.
+- The "Change type" button is gone. All four types are always shown in step 1 beside the form.
+- After deleting an item, a message confirms it and offers an Undo link.
+
+### Tor Ekstrom: Lending Log
+
+_Tor, describe your changes to the Lending Log and the rest of the app here._
 
 ## How to use ShelfSpace
 
@@ -183,8 +239,11 @@ shelfspace/
 │   ├── validators/          # Request body validation for media and loans
 │   └── utils/               # Loan status calculation and filters
 ├── dataGeneration/          # Faker seed scripts and loader
-├── docs/
-│   └── dataDictionary.md    # Collections, fields and relationships
+├── misc/
+│   ├── Design Document.pdf
+│   ├── Usability_Report_Thejaswini.pdf
+│   ├── dataDictionary.md    # Collections, fields and relationships
+│   └── *.png                # Screenshots used in this README
 └── frontend/
     ├── index.html
     ├── vite.config.js       # Dev server + /api proxy to Express
@@ -216,7 +275,7 @@ All routes except signup and login require a logged-in session, and every query 
 | PATCH  | `/api/loans/:id` | Mark a loan returned                                                                 |
 | DELETE | `/api/loans/:id` | Delete a loan                                                                        |
 
-See [docs/dataDictionary.md](docs/dataDictionary.md) for every field in each collection and how they relate.
+See [misc/dataDictionary.md](misc/dataDictionary.md) for every field in each collection and how they relate.
 
 ## Limitations
 
